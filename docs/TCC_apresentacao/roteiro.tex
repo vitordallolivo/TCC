@@ -35,11 +35,16 @@ minutos no total. Tempo e prioridade de cada slide em
 
 \slide{1}{Capa}
 
-Bom dia a todos. Meu nome é Vitor Dall'Olivo Gonçalves e apresento o meu
-Trabalho de Conclusão de Curso, ``Desenvolvimento de Sistema de Aquisição com
+Bom dia a todos. Meu nome é Vitor Dall'Olivo Gonçalves e hoje apresento o meu
+Trabalho de Conclusão de Curso, com tema ``Desenvolvimento de Sistema de Aquisição com
 Estimação por Modo Deslizante para Bancada de Propulsão com Motor BLDC'',
 orientado pela professora Ana Teruko Yokomizo Watanabe e coorientado por Aureo
 Guilherme Dobrikopf.
+
+Antes de começar queriar agradecer à minha orientadora, professora Ana, e ao professor
+Aureo, pela orientação e coorientação ao longo de todo o trabalho. Aos meus pais, pelo apoio durante
+toda a graduação. À banca, por aceitar avaliar este trabalho. E aos meus
+amigos e colegas, que acompanharam e ajudaram nessa caminhada.
 
 \avanca
 
@@ -55,24 +60,21 @@ A apresentação segue a ordem do trabalho escrito.
 
 \slide{4}{Albatroz Aerodesign}
 
-A motivação deste trabalho vem da equipe Albatroz Aerodesign, um projeto de
-extensão da UDESC aqui de Joinville. A equipe projeta e constrói aeronaves
-radiocontroladas para a competição SAE Brasil Aerodesign. Uma escolha ruim do
-conjunto motopropulsor pode fazer a aeronave carregar menos peso que o
-esperado, então projetar bem esse conjunto faz diferença. Desde 2022 o
-regulamento só permite motores elétricos sem escovas, os chamados motores
-BLDC.
+A motivação deste trabalho vem da equipe Albatroz Aerodesign, que é um projeto de
+extensão da UDESC. A equipe projeta e constrói aeronaves
+radiocontroladas para a competição SAE Brasil Aerodesign. No processo da competiçÃo ocorre a escolhe 
+do chamado conjunto motopropulsor, composto por motor, hélice e bateria, sendo a sua escolha fundamental
+para competiçÃo.
 
 \avanca
 
 \slide{5}{Problema: ensaios fragmentados}
 
-Para escolher esse conjunto, a equipe faz ensaios de desempenho numa bancada
-como esta. Nela cada grandeza é medida de forma separada. Para saber a
-rotação do motor, por exemplo, é preciso um medidor externo, à parte da
-medição de tração. E o torque não é medido de jeito nenhum, mesmo sendo uma
-das variáveis que mais influenciam a escolha do motor. Hoje esse valor vem do
-catálogo, que foi levantado em condições diferentes das da equipe.
+Para escolher esse conjunto, a equipe realiza ensaios de desempenho numa bancada. 
+Nela cada grandeza é medida de forma separada. Então para saber a
+rotação do motor, é necessario um medidor externo, à parte da
+medição de tração. E o torque por exemplo do conjunto não chega ser medido por falta de instrumentação para medição 
+dinamica, sendo a rotação e torque do conjunto uma das caracteristicas mais importantes para sua escolha.
 
 \avanca
 
@@ -81,11 +83,13 @@ catálogo, que foi levantado em condições diferentes das da equipe.
 O objetivo geral é desenvolver um sistema de aquisição de dados para ensaios de
 conjuntos motopropulsores com motores BLDC.
 
-Para chegar nisso, o trabalho se divide em cinco objetivos específicos. Medir
-a tensão e a corrente nas fases do motor. Modelar o motor e projetar um
-observador que estime a rotação e o torque. Reunir medição, acionamento e
-segurança numa placa de medição. Ligar essa placa ao computador pela rede. E
-desenvolver o programa de supervisão.
+Para chegar nisso, o trabalho se divide em cinco objetivos específicos.
+
+Medir a tensão e a corrente nas fases do motor. 
+Modelar o motor e projetar um observador que estime a rotação e o torque. 
+Reunir medição, acionamento e segurança numa placa de medição. 
+Ligar essa placa ao computador pela rede. 
+E desenvolver o programa para visualizar estes dados.
 
 \avanca
 
@@ -98,14 +102,13 @@ desenvolver o programa de supervisão.
 \slide{8}{Modelo do motor BLDC}
 
 Para estimar o que acontece no eixo sem medir o eixo, primeiro é preciso
-descrever o motor por equações, ou seja, modelá-lo, em uma parte elétrica e
-uma mecânica.
+modelar o motor.
 
-Na parte elétrica, cada fase é uma resistência, uma indutância e uma força
-contraeletromotriz, a FEM, que é a tensão gerada pelo próprio motor ao girar.
-Ela é trapezoidal e proporcional à rotação, então carrega a rotação e a
-posição do rotor. Na parte mecânica, o torque vem dessa FEM junto com a
-corrente, e o eixo tem inércia, atrito e carga.
+Para isso cada fase do motor pode ser modelada como uma resistência, uma indutância e uma força
+contraeletromotriz (FEM), que é a tensão gerada pelo próprio motor ao girar.
+Em motores BLDC está tem característica trapezoidais e é proporcional à rotação, então carrega a rotação e a
+posição do rotor. O torque do motor por sua vez vem dessa FEM junto com a
+corrente.
 
 \avanca
 
@@ -120,9 +123,9 @@ calculado.
 
 \slide{10}{Conjugado da hélice}
 
-A carga no eixo do motor é a hélice, que também precisa de um modelo. Ela é
-modelada com um torque parabólico, que cresce com o quadrado da rotação e é
-ponderado por um coeficiente de torque, próprio de cada hélice. Esse
+Como a carga no eixo do motor é a uma hélice, ela é
+modelada com por um torque parabólico, que cresce com o quadrado da rotação e é
+proporcional a coeficiente de torque, próprio de cada hélice. Esse
 coeficiente depende da razão de avanço, que é a relação entre a velocidade do
 ar e a rotação vezes o diâmetro da hélice.
 
@@ -130,11 +133,10 @@ ar e a rotação vezes o diâmetro da hélice.
 
 \slide{11}{Ponto de operação}
 
-O ponto de operação do motor e da hélice depende da combinação dos dois, isto
+Então com isso o ponto de operação do motor e hélice depende da combinação dos dois, isto
 é, a rotação máxima do conjunto é definida pelo cruzamento dos envelopes de
 torque do motor e da hélice. É esse cruzamento que define a rotação, a
-corrente e a tração do conjunto, e o torque é justamente o que a equipe não
-media. As hélices usadas no trabalho são a APC 15x6E e a 17x10E.
+corrente e a tração do conjunto, e o torque. 
 
 \avanca
 
@@ -150,13 +152,21 @@ chaveamento, depois de filtrado, é justamente a FEM, e dessa estimativa saem o
 
 \avanca
 
-\parte{Metodologia}{13}{32}{8,2 min}
+\parte{Metodologia}{13}{33}{8,2 min}
 
 \slide{13}{Metodologia}
 
 \avanca
 
-\slide{14}{Planejamento}
+\slide{14}{Motor, bateria e hélices}
+
+Para que os resultados fossem úteis para a equipe, os ensaios usaram o motor
+Scorpion A-5025 de 310 Kv, a bateria LiPo de seis células e as hélices APC
+15x6E e 17x10E, que são componentes usados pela Albatroz.
+
+\avanca
+
+\slide{15}{Planejamento}
 
 O planejamento foi quebrado em frentes paralelas, a parte mecânica, a placa
 de medição e a interface, para deixar o desenvolvimento mais organizado e
@@ -168,7 +178,7 @@ projeto finalizado.
 
 \avanca
 
-\slide{15}{Planejamento: CAD}
+\slide{16}{Planejamento: CAD}
 
 Na parte mecânica, primeiro foram definidos a alimentação e os equipamentos
 principais. Depois, onde ficariam as placas e o esboço da bancada. E por fim
@@ -176,7 +186,7 @@ a montagem de tudo no gabinete.
 
 \avanca
 
-\slide{16}{Planejamento: placa de medição}
+\slide{17}{Planejamento: placa de medição}
 
 A placa de medição foi dividida em três frentes, \textit{hardware},
 \textit{firmware} e observador, cada uma testada sozinha antes de se juntarem
@@ -184,7 +194,7 @@ na placa completa.
 
 \avanca
 
-\slide{17}{Planejamento: interface de usuário}
+\slide{18}{Planejamento: interface de usuário}
 
 Na interface, primeiro vieram os arquivos de configuração e as telas. Depois,
 os testes de comunicação com a placa e o retorno da equipe. E por fim a
@@ -192,7 +202,7 @@ interface funcionando.
 
 \avanca
 
-\slide{18}{Arquitetura do sistema de aquisição}
+\slide{19}{Arquitetura do sistema de aquisição}
 
 Com o planejamento definido, o sistema foi dividido em duas partes. A placa
 de medição, que mede, roda o observador e cuida da segurança. E o computador,
@@ -202,7 +212,7 @@ devolvendo os dados dez vezes por segundo.
 
 \avanca
 
-\slide{19}{Cadeia de aquisição}
+\slide{20}{Cadeia de aquisição}
 
 Para ensaiar o conjunto, o sistema precisa ligar a bateria com segurança,
 medir as fases, comandar o controlador e enviar tudo ao computador. Por isso
@@ -218,7 +228,7 @@ outras placas.
 
 \avanca
 
-\slide{20}{Gabinete: potência e segurança}
+\slide{21}{Gabinete: potência e segurança}
 
 A parte de potência e segurança fica no gabinete. A bateria é ligada em dois
 passos: primeiro um relé de pré-carga, com um resistor em série, carrega os
@@ -228,7 +238,7 @@ que comanda o controlador do motor.
 
 \avanca
 
-\slide{21}{Placa de medição: camadas do firmware}
+\slide{22}{Placa de medição: camadas do firmware}
 
 Para executar essas tarefas, a placa usa um microcontrolador RISC-V com o
 sistema operacional Zephyr. O programa foi organizado em camadas. A mais
@@ -239,7 +249,7 @@ observador dá um passo a cada medida.
 
 \avanca
 
-\slide{22}{Escolha do sensor de corrente}
+\slide{23}{Escolha do sensor de corrente}
 
 Para a escolha do tipo de sensor de corrente, foram definidos os seguintes
 critérios.
@@ -259,7 +269,7 @@ Com esses critérios, foram comparadas as seguintes opções.
 
 \avanca
 
-\slide{23}{Sensor Hall com núcleo toroidal}
+\slide{24}{Sensor Hall com núcleo toroidal}
 
 No sensor escolhido, o fio da fase passa por dentro de um núcleo toroidal,
 que concentra o campo magnético numa pequena fenda. O sensor Hall fica nessa
@@ -267,7 +277,7 @@ fenda e mede um campo proporcional à corrente.
 
 \avanca
 
-\slide{24}{Ensaio de caracterização do conjunto núcleo–sensor}
+\slide{25}{Ensaio de caracterização do conjunto núcleo–sensor}
 
 Para caracterizar o sensor, uma fonte passa uma corrente conhecida pelo
 núcleo e um multímetro lê a tensão de saída, com uma, quatro e oito voltas do
@@ -275,14 +285,14 @@ fio.
 
 \avanca
 
-\slide{25}{Placa de condicionamento das fases (AQ1)}
+\slide{26}{Placa de condicionamento das fases (AQ1)}
 
 Os sinais das fases chegam à placa de medição pela placa de
 condicionamento, a AQ1, que os entrega já filtrados.
 
 \avanca
 
-\slide{26}{Observador embarcado}
+\slide{27}{Observador embarcado}
 
 Para levar o observador para dentro da placa, o modo deslizante foi
 modificado em dois pontos. Como o ângulo do rotor não é necessariamente zero
@@ -293,7 +303,7 @@ torque usa a corrente medida e o ângulo estimado.
 
 \avanca
 
-\slide{27}{Aplicação de supervisão}
+\slide{28}{Aplicação de supervisão}
 
 A operação do sistema é feita pela aplicação de supervisão, no computador.
 Pela tela principal se acompanha e comanda o ensaio, se ajusta o observador e
@@ -301,7 +311,7 @@ se grava tudo em CSV.
 
 \avanca
 
-\slide{28}{Aplicação de supervisão: calibração dos sensores}
+\slide{29}{Aplicação de supervisão: calibração dos sensores}
 
 A calibração dos sensores é feita nesta tela: ganho, deslocamento de zero e
 limites de cada canal. A placa aplica o ajuste e o grava em memória não
@@ -309,14 +319,14 @@ volátil.
 
 \avanca
 
-\slide{29}{Protocolo em arquivo único}
+\slide{30}{Protocolo em arquivo único}
 
 Placa e computador precisam concordar no formato das mensagens. Esse formato
 é descrito num único arquivo, do qual saem o código dos dois lados.
 
 \avanca
 
-\slide{30}{Identificação dos parâmetros do motor}
+\slide{31}{Identificação dos parâmetros do motor}
 
 Os parâmetros do modelo não são fornecidos por completo pelo fabricante,
 então foram medidos. A resistência, pelo método de Kelvin. A indutância, pela
@@ -326,7 +336,7 @@ mais uma parcela constante.
 
 \avanca
 
-\slide{31}{Ajuste automático dos ganhos do observador}
+\slide{32}{Ajuste automático dos ganhos do observador}
 
 Com o modelo do motor definido, falta escolher os ganhos do observador, que
 foram ajustados de forma automática, em simulação. O motor passa por vários
@@ -336,7 +346,7 @@ método de otimização por população de tentativas, procura a menor nota.
 
 \avanca
 
-\slide{32}{Ensaio do coeficiente de torque da hélice}
+\slide{33}{Ensaio do coeficiente de torque da hélice}
 
 Por fim, o ensaio que é a finalidade da bancada: levantar o coeficiente de
 torque da hélice. Ele é feito por patamares de acelerador. Em cada um,
@@ -346,13 +356,13 @@ calcula o coeficiente de torque, que é comparado com a curva do fabricante.
 
 \avanca
 
-\parte{Resultados e discussão}{33}{62}{9,8 min}
+\parte{Resultados e discussão}{34}{63}{9,8 min}
 
-\slide{33}{Resultados e discussão}
+\slide{34}{Resultados e discussão}
 
 \avanca
 
-\slide{34}{Parâmetros elétricos do motor}
+\slide{35}{Parâmetros elétricos do motor}
 
 Os primeiros resultados são os parâmetros do motor, levantados pelos métodos
 da metodologia. A resistência saiu bem consistente. Na indutância os dois
@@ -362,14 +372,14 @@ observador foi usado o valor do ajuste harmônico, e essa diferença volta na di
 
 \avanca
 
-\slide{35}{Sensor de corrente: montagem do ensaio}
+\slide{36}{Sensor de corrente: montagem do ensaio}
 
 Em seguida, o sensor de corrente. O ensaio de caracterização foi montado na
 bancada do laboratório, como mostra a foto.
 
 \avanca
 
-\slide{36}{Sensor de corrente: tensão de saída $\times$ corrente}
+\slide{37}{Sensor de corrente: tensão de saída $\times$ corrente}
 
 Variando a corrente na fonte e lendo a tensão do sensor, a tensão de saída
 cresce em linha reta com a corrente nas três configurações, e quanto mais
@@ -377,7 +387,7 @@ voltas de fio, mais inclinada fica a reta.
 
 \avanca
 
-\slide{37}{Sensor de corrente: curva $\Delta$V $\times$ B}
+\slide{38}{Sensor de corrente: curva $\Delta$V $\times$ B}
 
 Como o catálogo do sensor informa a sensibilidade em campo magnético, a
 corrente foi convertida em campo. Assim, as três configurações se juntam numa
@@ -386,7 +396,7 @@ fabricante. O sensor se mantém linear bem além da faixa em que é usado.
 
 \avanca
 
-\slide{38}{Simulação: desempenho do PLL}
+\slide{39}{Simulação: desempenho do PLL}
 
 Antes do motor real, o observador foi testado em simulação, começando pelo
 PLL, que extrai o ângulo do rotor a partir da FEM estimada. O ângulo estimado
@@ -396,7 +406,7 @@ modo deslizante, que perde o sincronismo em valores baixos de rotação.
 
 \avanca
 
-\slide{39}{Ajuste automático: convergência da otimização}
+\slide{40}{Ajuste automático: convergência da otimização}
 
 Os ganhos usados nessa simulação vêm da busca automática. Cada barra clara é
 uma tentativa e a linha escura é a melhor até aquele ponto; em poucas
@@ -404,14 +414,14 @@ iterações a busca já converge.
 
 \avanca
 
-\slide{40}{Ajuste automático: ganhos obtidos por hélice}
+\slide{41}{Ajuste automático: ganhos obtidos por hélice}
 
 Foi rodado o ajuste para ambas as hélices. Os ganhos do modo deslizante
 quase não mudam, e quem acompanha a carga é o ganho ligado à FEM.
 
 \avanca
 
-\slide{41}{Ajuste automático: sensibilidade da função-custo a cada ganho}
+\slide{42}{Ajuste automático: sensibilidade da função-custo a cada ganho}
 
 Para cada ganho, rodou-se a sensibilidade em torno do ponto ótimo. O
 primeiro está no fundo do vale, o segundo antes de uma subida em que o
@@ -419,7 +429,7 @@ observador perde o sincronismo, e o terceiro quase não muda o resultado.
 
 \avanca
 
-\slide{42}{Simulação: rotação e torque, hélice APC 15x6E}
+\slide{43}{Simulação: rotação e torque, hélice APC 15x6E}
 
 Com esses ganhos, simulou-se o conjunto com a hélice 15x6E, em patamares de
 rotação. A rotação estimada segue a real em todos os patamares. O torque
@@ -428,14 +438,14 @@ praticamente sobre a real.
 
 \avanca
 
-\slide{43}{Simulação: rotação e torque, hélice APC 17x10E}
+\slide{44}{Simulação: rotação e torque, hélice APC 17x10E}
 
 Na 17x10E a rotação também é acompanhada. O torque médio estimado fica um
 pouco acima do real, e essa diferença diminui conforme a rotação sobe.
 
 \avanca
 
-\slide{44}{Simulação: correntes e FEM nos eixos $\alpha\beta$}
+\slide{45}{Simulação: correntes e FEM nos eixos $\alpha\beta$}
 
 Dentro do observador, as correntes e a FEM nos eixos alfa e beta mostram que
 a estimativa segue o valor real, com a oscilação típica do modo deslizante em
@@ -443,7 +453,7 @@ volta.
 
 \avanca
 
-\slide{45}{Simulação: identificação do coeficiente $k_Q$ por patamar}
+\slide{46}{Simulação: identificação do coeficiente $k_Q$ por patamar}
 
 Por fim, o ensaio de hélice da metodologia foi refeito na simulação, onde o
 coeficiente verdadeiro é conhecido. Em todos os patamares o coeficiente
@@ -453,7 +463,7 @@ os coeficientes da hélice.
 
 \avanca
 
-\slide{46}{Ensaio em laboratório com osciloscópio}
+\slide{47}{Ensaio em laboratório com osciloscópio}
 
 Validado em simulação, o observador precisava ser testado com dados reais. O
 primeiro teste com o motor girando foi no laboratório, com um osciloscópio.
@@ -463,7 +473,7 @@ que serve de referência de rotação.
 
 \avanca
 
-\slide{47}{Laboratório: perdas a vazio}
+\slide{48}{Laboratório: perdas a vazio}
 
 Nessas condições, com o motor girando sem hélice, foram levantadas as perdas
 mecânicas em várias rotações, com o torque calculado pelo balanço de
@@ -473,7 +483,7 @@ concordou com a rotação calculada pelas tensões, com desvio abaixo de
 
 \avanca
 
-\slide{48}{Laboratório: observador nos registros do osciloscópio}
+\slide{49}{Laboratório: observador nos registros do osciloscópio}
 
 Aplicou-se então o observador sobre esses registros, a fim de comparar o
 torque que vem do balanço de potência com o do observador. A rotação estimada
@@ -482,7 +492,7 @@ cento abaixo da referência.
 
 \avanca
 
-\slide{49}{Sistema de aquisição montado}
+\slide{50}{Sistema de aquisição montado}
 
 Com o sensor e o observador validados, o sistema foi montado. A parte de
 potência, o gabinete pronto e o motor com a hélice na mesa. Daqui para frente
@@ -490,7 +500,7 @@ o torque vem do observador rodando dentro da placa.
 
 \avanca
 
-\slide{50}{Ensaio na interface: hélice APC 15x6E}
+\slide{51}{Ensaio na interface: hélice APC 15x6E}
 
 Com o sistema montado, as duas hélices foram ensaiadas pela interface. Na
 15x6E, a cada degrau de acelerador, a rotação e o torque estimados sobem
@@ -498,13 +508,13 @@ junto.
 
 \avanca
 
-\slide{51}{Ensaio na interface: hélice APC 17x10E}
+\slide{52}{Ensaio na interface: hélice APC 17x10E}
 
 E o mesmo para a 17x10E.
 
 \avanca
 
-\slide{52}{1º ensaio: coeficiente de torque das hélices}
+\slide{53}{1º ensaio: coeficiente de torque das hélices}
 
 Desses ensaios sai o coeficiente de torque, calculado como na metodologia. No
 primeiro ensaio, a linha é a curva do fabricante e os pontos são as medidas.
@@ -513,7 +523,7 @@ rotação baixa.
 
 \avanca
 
-\slide{53}{1º ensaio: torque das hélices}
+\slide{54}{1º ensaio: torque das hélices}
 
 A tabela mostra o tamanho disso, de 20 a quase 50 \% acima do catálogo, um
 valor acima do esperado. Além disso, ao se ajustar uma curva aos pontos, o
@@ -523,7 +533,7 @@ um erro nas perdas descontadas do torque.
 
 \avanca
 
-\slide{54}{Perdas a vazio: 1º e 2º ensaio}
+\slide{55}{Perdas a vazio: 1º e 2º ensaio}
 
 Por isso as perdas foram medidas de novo, agora com o próprio sistema, na
 mesma montagem do ensaio com hélice. A linha azul é a nova medida, e a
@@ -532,27 +542,27 @@ dobro, e com elas as duas hélices foram ensaiadas de novo.
 
 \avanca
 
-\slide{55}{2º ensaio: coeficiente de torque das hélices}
+\slide{56}{2º ensaio: coeficiente de torque das hélices}
 
 No segundo ensaio, nos pontos cheios, as duas hélices passam a acompanhar a
 curva do fabricante.
 
 \avanca
 
-\slide{56}{2º ensaio: hélice APC 15x6E}
+\slide{57}{2º ensaio: hélice APC 15x6E}
 
 Na 15x6E a diferença para o fabricante ficou abaixo de 3 \%.
 
 \avanca
 
-\slide{57}{2º ensaio: hélice APC 17x10E}
+\slide{58}{2º ensaio: hélice APC 17x10E}
 
 Na 17x10E ficou entre 5 e 9 \% acima. Os pontos de rotação mais baixa
 dependem de uma extrapolação das perdas e merecem mais cuidado.
 
 \avanca
 
-\slide{58}{Discussão: o que mudou entre os ensaios}
+\slide{59}{Discussão: o que mudou entre os ensaios}
 
 Entre os dois ensaios, rotação e torque medido se repetiram; o que mudou
 foram as perdas descontadas. O vento em volta da hélice foi descartado.
@@ -563,7 +573,7 @@ cabos. E o aquecimento do motor, já que os parâmetros foram medidos a frio.
 
 \avanca
 
-\slide{59}{Discussão: interpretação do 2º ensaio}
+\slide{60}{Discussão: interpretação do 2º ensaio}
 
 Quando as perdas e o torque com hélice vêm do mesmo observador, na mesma
 montagem, um eventual erro do observador aparece nos dois e se cancela em boa
@@ -572,7 +582,7 @@ condições do ensaio.
 
 \avanca
 
-\slide{60}{Discussão: indutância, corrente e montagem}
+\slide{61}{Discussão: indutância, corrente e montagem}
 
 Sobre a indutância, o método com o motor parado trabalha em frequência mais
 alta e corrente menor que na operação, e o método com o motor girando inclui
@@ -580,7 +590,7 @@ os cabos. Um ensaio com corrente de operação resolveria isso.
 
 \avanca
 
-\slide{61}{Discussão: memória do microcontrolador}
+\slide{62}{Discussão: memória do microcontrolador}
 
 A maior parte da memória do microcontrolador vai para a rede e para o
 sistema operacional. Por isso a placa não distribui endereço de rede sozinha,
@@ -588,7 +598,7 @@ e o computador é configurado à mão.
 
 \avanca
 
-\slide{62}{Limitações}
+\slide{63}{Limitações}
 
 Resumindo as limitações: não há uma medida de torque independente no eixo, a
 indutância ficou incerta, a corrente tem um teto, a memória impede a conexão
@@ -596,13 +606,13 @@ automática, e a tração e o vento não foram medidos.
 
 \avanca
 
-\parte{Conclusão}{63}{68}{1,6 min}
+\parte{Conclusão}{64}{69}{1,6 min}
 
-\slide{63}{Conclusão}
+\slide{64}{Conclusão}
 
 \avanca
 
-\slide{64}{Objetivos atingidos}
+\slide{65}{Objetivos atingidos}
 
 Retomando os objetivos, o sistema mede as tensões e correntes do motor, o
 motor foi caracterizado e o observador estima a rotação com erro abaixo de
@@ -612,7 +622,7 @@ computador pela rede, e a aplicação comanda e registra os ensaios.
 
 \avanca
 
-\slide{65}{Contribuições e trabalhos futuros}
+\slide{66}{Contribuições e trabalhos futuros}
 
 Como contribuições ficam uma placa de baixo custo que estima rotação e torque
 sem sensor no eixo, ensaios definidos no computador sem regravar a placa, e o
@@ -630,13 +640,13 @@ Como trabalhos futuros:
 
 \avanca
 
-\slide{66 e 67}{Referências}
+\slide{67 e 68}{Referências}
 
 \textit{(Não ler. Passar direto.)}
 
 \avanca\avanca
 
-\slide{68}{Obrigado}
+\slide{69}{Obrigado}
 
 Agradeço a atenção e fico à disposição para as perguntas da banca.
 
