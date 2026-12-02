@@ -1,0 +1,18 @@
+%% Adaptado de figuras/clarke_park.tex (TCC, Revisao/00_MotorBLDC.tex), só o referencial de Clarke
+    \begin{tikzpicture}[scale=1.25, >=Stealth]
+        \def\th{65}
+        % eixos abc
+        \foreach \ang/\nome in {0/a, 120/b, 240/c}
+            \draw[->, gray, dashed] (0,0) -- (\ang:2.9) node[pos=1.08, gray] {$\nome$};
+        % eixos alfa-beta (Clarke)
+        \draw[->, thick, black] (-0.6,0) -- (3.4,0) node[right] {$\alpha$};
+        \draw[->, thick, black] (0,-0.6) -- (0,3.0) node[above] {$\beta$};
+        % vetor corrente
+        \coordinate (I) at (\th:2.3);
+        \draw[->, ultra thick, red!70!black] (0,0) -- (I) node[above right=-2pt] {$\vec{i}$};
+        % projecoes em alfa e beta
+        \draw[densely dotted, red!70!black] (I) -- (I |- 0,0);
+        \draw[densely dotted, red!70!black] (I) -- (0,0 |- I);
+        \node[below, font=\small, red!70!black] at (I |- 0,0) {$i_\alpha$};
+        \node[left, font=\small, red!70!black] at (0,0 |- I) {$i_\beta$};
+    \end{tikzpicture}

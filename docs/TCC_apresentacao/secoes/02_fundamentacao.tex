@@ -26,39 +26,6 @@
   \fonte[Autor (2026); Krishnan (2017)]
 \end{frame}
 
-\begin{frame}{Transformadas de Clarke e Park}
-  \begin{columns}[c]
-    \begin{column}{0.46\textwidth}
-      \centering
-      \tikzfig{1}{0.7}{clarke_park}
-    \end{column}
-    \begin{column}{0.54\textwidth}
-      \small
-      Clarke: $abc \rightarrow \alpha\beta$ (estacionário)
-      \[
-        \begin{bmatrix} x_\alpha \\ x_\beta \end{bmatrix}
-        = \frac{2}{3}
-        \begin{bmatrix} 1 & -\frac{1}{2} & -\frac{1}{2} \\[2pt]
-        0 & \frac{\sqrt{3}}{2} & -\frac{\sqrt{3}}{2} \end{bmatrix}
-        \begin{bmatrix} x_a \\ x_b \\ x_c \end{bmatrix}
-      \]
-      Park: $\alpha\beta \rightarrow dq$ (gira com o rotor)
-      \[
-        \begin{bmatrix} x_d \\ x_q \end{bmatrix}
-        =
-        \begin{bmatrix} \cos\theta_e & \sin\theta_e \\
-        -\sin\theta_e & \cos\theta_e \end{bmatrix}
-        \begin{bmatrix} x_\alpha \\ x_\beta \end{bmatrix}
-      \]
-      \begin{itemize}
-        \item Reduz o número de equações e o acoplamento entre as fases
-        \item Observador em $\alpha\beta$; torque pela projeção em $dq$
-      \end{itemize}
-    \end{column}
-  \end{columns}
-  \fonte[Autor (2026); Clarke (1943); Park (1929)]
-\end{frame}
-
 \begin{frame}{Conjugado da hélice}
   \[ Q = C_Q\,\rho\,n^2 D^5, \qquad C_Q = \frac{C_P}{2\pi},
      \qquad J = \frac{V}{n\,D} \;\text{(razão de avanço)} \]
@@ -85,15 +52,54 @@
   \end{columns}
 \end{frame}
 
+\begin{frame}{Transformada de Clarke}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \centering
+      \tikzfig{1}{0.62}{clarke}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \footnotesize
+      Clarke: $abc \rightarrow \alpha\beta$ (eixos fixos)
+      \[
+        \begin{bmatrix} x_\alpha \\ x_\beta \end{bmatrix}
+        = \frac{2}{3}
+        \begin{bmatrix} 1 & -\frac{1}{2} & -\frac{1}{2} \\[2pt]
+        0 & \frac{\sqrt{3}}{2} & -\frac{\sqrt{3}}{2} \end{bmatrix}
+        \begin{bmatrix} x_a \\ x_b \\ x_c \end{bmatrix}
+      \]
+      Modelo do motor em $\alpha\beta$:
+      \[
+        \begin{bmatrix} v_\alpha \\ v_\beta \end{bmatrix}
+        = R \begin{bmatrix} i_\alpha \\ i_\beta \end{bmatrix}
+        + L_s \frac{d}{dt} \begin{bmatrix} i_\alpha \\ i_\beta \end{bmatrix}
+        + \begin{bmatrix} e_\alpha \\ e_\beta \end{bmatrix}
+      \]
+      \begin{itemize}
+        \item Três fases viram dois eixos desacoplados
+        \item É neste referencial que o observador trabalha
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \fonte[Autor (2026); Clarke (1943); STMicroelectronics (2018)]
+\end{frame}
+
 \begin{frame}{Observador por modos deslizantes (SMO)}
   \centering
-  \tikzfig{1}{0.62}{smo_generico}
-  \begin{itemize}
-    \small
-    \item Objetivo: estimar rotação e torque a partir de tensão e corrente
-    \item Roda um modelo das correntes junto do motor real; um termo
-          chaveado leva o erro a zero
-    \item O sinal de chaveamento, filtrado, é a FEM: dela saem ângulo e rotação
-  \end{itemize}
+  \tikzfig{1}{0.55}{smo_generico}
+  \vspace{-0.4em}
+  {\small
+  \[
+    \frac{d}{dt}\begin{bmatrix} \hat{i}_{\alpha} \\ \hat{i}_{\beta} \end{bmatrix}
+    = -\frac{R_s}{L_s} \begin{bmatrix} \hat{i}_{\alpha} \\ \hat{i}_{\beta} \end{bmatrix}
+    + \frac{1}{L_s} \begin{bmatrix} v_{\alpha} \\ v_{\beta} \end{bmatrix}
+    - \frac{1}{L_s} \begin{bmatrix} \hat{e}_{\alpha} \\ \hat{e}_{\beta} \end{bmatrix}
+    + K_{s1} \begin{bmatrix} \mathrm{Sat}(\tilde{i}_{\alpha}) \\ \mathrm{Sat}(\tilde{i}_{\beta}) \end{bmatrix}
+    \qquad
+    \frac{d}{dt}\begin{bmatrix} \hat{e}_{\alpha} \\ \hat{e}_{\beta} \end{bmatrix}
+    = \begin{bmatrix} K_{31}\,\mathrm{Sat}(\tilde{i}_{\alpha}) \\ K_{42}\,\mathrm{Sat}(\tilde{i}_{\beta}) \end{bmatrix}
+  \]
+  \vspace{-0.6em}
+  com $\tilde{i} = i - \hat{i}$ (erro entre a corrente medida e a estimada)}
   \fonte[Adaptado de Utkin (1992); Slotine e Li (1991)]
 \end{frame}

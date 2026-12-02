@@ -60,36 +60,42 @@ A apresentação segue a ordem do trabalho escrito.
 
 \slide{4}{Albatroz Aerodesign}
 
-A motivação deste trabalho vem da equipe Albatroz Aerodesign, que é um projeto de
-extensão da UDESC. A equipe projeta e constrói aeronaves
-radiocontroladas para a competição SAE Brasil Aerodesign. No processo da competiçÃo ocorre a escolhe 
-do chamado conjunto motopropulsor, composto por motor, hélice e bateria, sendo a sua escolha fundamental
-para competiçÃo.
+A motivação deste trabalho vem da equipe Albatroz Aerodesign, que é um projeto
+de extensão da UDESC. A equipe projeta e constrói aeronaves radiocontroladas
+para a competição SAE Brasil Aerodesign. No decorrer do projeto ocorre a
+escolha do chamado conjunto motopropulsor, composto por motor, hélice e
+bateria, sendo a sua escolha fundamental para a competição.
 
 \avanca
 
 \slide{5}{Problema: ensaios fragmentados}
 
-Para escolher esse conjunto, a equipe realiza ensaios de desempenho numa bancada. 
-Nela cada grandeza é medida de forma separada. Então para saber a
-rotação do motor, é necessario um medidor externo, à parte da
-medição de tração. E o torque por exemplo do conjunto não chega ser medido por falta de instrumentação para medição 
-dinamica, sendo a rotação e torque do conjunto uma das caracteristicas mais importantes para sua escolha.
+Para escolher esse conjunto, a equipe realiza ensaios de desempenho numa
+bancada. A escolha depende de cinco parâmetros: a tração estática, a rotação,
+o torque, a autonomia da bateria, isto é, o tempo de operação que ela
+sustenta, e o momento na partida, que é o esforço gerado no pescoço da
+aeronave, a estrutura que sustenta o motor, quando ele arranca.
+
+Desses cinco, três já são medidos na bancada: a tração estática, a autonomia
+e o momento na partida. Faltam a rotação e o torque. A rotação até pode ser
+medida, mas exige um sensor externo, como um tacômetro. Já o torque dinâmico
+na ponta do eixo do motor é uma incógnita, pois não há instrumentação para
+medi-lo. Por isso, este trabalho tem como foco a rotação e o torque no eixo.
 
 \avanca
 
 \slide{6}{Objetivos}
 
-O objetivo geral é desenvolver um sistema de aquisição de dados para ensaios de
-conjuntos motopropulsores com motores BLDC.
+O objetivo geral é desenvolver um sistema de aquisição de dados para ensaios
+de conjuntos motopropulsores com motores BLDC.
 
-Para chegar nisso, o trabalho se divide em cinco objetivos específicos.
-
-Medir a tensão e a corrente nas fases do motor. 
-Modelar o motor e projetar um observador que estime a rotação e o torque. 
-Reunir medição, acionamento e segurança numa placa de medição. 
-Ligar essa placa ao computador pela rede. 
-E desenvolver o programa para visualizar estes dados.
+Os objetivos específicos são cinco. Primeiro, projetar e implementar o sistema
+de medição do motor, ou seja, da tensão e da corrente de fase. Segundo,
+modelar o motor e projetar o observador por modos deslizantes, que estima a
+FEM, a rotação e o torque. Terceiro, integrar medição, acionamento e segurança
+na placa de medição. Quarto, interligar a placa e o supervisório por rede
+Ethernet, usando UDP. E quinto, desenvolver o \textit{software} de supervisão
+em Python.
 
 \avanca
 
@@ -101,42 +107,41 @@ E desenvolver o programa para visualizar estes dados.
 
 \slide{8}{Modelo do motor BLDC}
 
-Para estimar o que acontece no eixo sem medir o eixo, primeiro é preciso
-modelar o motor.
-
-Para isso cada fase do motor pode ser modelada como uma resistência, uma indutância e uma força
-contraeletromotriz (FEM), que é a tensão gerada pelo próprio motor ao girar.
-Em motores BLDC está tem característica trapezoidais e é proporcional à rotação, então carrega a rotação e a
-posição do rotor. O torque do motor por sua vez vem dessa FEM junto com a
-corrente.
-
-\avanca
-
-\slide{9}{Transformadas de Clarke e Park}
-
-A fim de reduzir o número de equações e o acoplamento entre elas, as três
-fases são levadas para dois eixos fixos, alfa e beta, pela transformada de
-Clarke. A de Park gira esses eixos junto com o rotor, e é nela que o torque é
-calculado.
+A primeira etapa é modelar o motor. Os motores avaliados aqui são BLDC, que
+têm como característica uma força contraeletromotriz, a FEM, de forma
+trapezoidal. O motor tem três fases, cada uma com sua resistência, sua
+indutância e sua tensão de entrada, e a FEM de cada fase depende da rotação
+do motor e da posição do rotor. Já o torque do motor vem das FEM e das
+correntes de cada fase, pelo balanço de potência. No eixo, considera-se o
+torque do motor, as suas perdas e o torque da carga, neste caso uma hélice.
 
 \avanca
 
-\slide{10}{Conjugado da hélice}
+\slide{9}{Conjugado da hélice}
 
-Como a carga no eixo do motor é a uma hélice, ela é
-modelada com por um torque parabólico, que cresce com o quadrado da rotação e é
-proporcional a coeficiente de torque, próprio de cada hélice. Esse
-coeficiente depende da razão de avanço, que é a relação entre a velocidade do
-ar e a rotação vezes o diâmetro da hélice.
+Como a carga no eixo do motor é uma hélice, ela é modelada por um torque
+parabólico, que cresce com o quadrado da rotação e é proporcional a um
+coeficiente de torque, próprio de cada hélice. Esse coeficiente depende da
+razão de avanço, que é a relação entre a velocidade do ar e a rotação vezes o
+diâmetro da hélice.
 
 \avanca
 
-\slide{11}{Ponto de operação}
+\slide{10}{Ponto de operação}
 
-Então com isso o ponto de operação do motor e hélice depende da combinação dos dois, isto
-é, a rotação máxima do conjunto é definida pelo cruzamento dos envelopes de
-torque do motor e da hélice. É esse cruzamento que define a rotação, a
-corrente e a tração do conjunto, e o torque. 
+Com isso, o ponto de operação do motor e da hélice depende da combinação dos
+dois, isto é, a rotação máxima do conjunto é definida pelo cruzamento dos
+envelopes de torque do motor e da hélice. É esse cruzamento que define a
+rotação, a corrente, a tração e o torque do conjunto.
+
+\avanca
+
+\slide{11}{Transformada de Clarke}
+
+A fim de reduzir o número de equações e desacoplá-las, as três fases são
+levadas para dois eixos fixos, alfa e beta, pela transformada de Clarke.
+Nesse referencial, o modelo do motor fica com apenas duas equações, de tensão
+em alfa e em beta, e é nele que o observador de estados irá trabalhar.
 
 \avanca
 
@@ -144,11 +149,12 @@ corrente e a tração do conjunto, e o torque.
 
 A fim de estimar a rotação e o torque a partir da tensão e da corrente,
 definiu-se o observador por modos deslizantes, por ser o mais empregado
-comercialmente em motores BLDC. Como todo observador, ele roda um modelo das
-variáveis em conjunto com o motor real e compara os dois. No modo deslizante
-existe um termo chaveado, que empurra esse erro para zero. Esse sinal de
-chaveamento, depois de filtrado, é justamente a FEM, e dessa estimativa saem o
-ângulo e a rotação do motor.
+comercialmente em motores BLDC. Aplicado ao motor em alfa e beta, ele roda o
+mesmo modelo das correntes em conjunto com o motor real e compara as
+correntes estimadas com as medidas. No modo deslizante existe um termo
+chaveado, que empurra o erro entre a estimativa e o real para zero. Esse sinal de chaveamento, integrado com
+um ganho em cada eixo, é justamente a estimativa da FEM, e dessa estimativa saem o ângulo e a rotação
+do motor.
 
 \avanca
 
@@ -160,9 +166,10 @@ chaveamento, depois de filtrado, é justamente a FEM, e dessa estimativa saem o
 
 \slide{14}{Motor, bateria e hélices}
 
-Para que os resultados fossem úteis para a equipe, os ensaios usaram o motor
-Scorpion A-5025 de 310 Kv, a bateria LiPo de seis células e as hélices APC
-15x6E e 17x10E, que são componentes usados pela Albatroz.
+Para fins de comparação, limitou-se neste trabalho a um motor e a hélices que
+não atrapalhassem o desenvolvimento do projeto anual da equipe. Por conta
+disso, os ensaios usaram o motor Scorpion A-5025 de 310 Kv, a bateria LiPo de
+seis células e as hélices APC 15x6E e 17x10E.
 
 \avanca
 
