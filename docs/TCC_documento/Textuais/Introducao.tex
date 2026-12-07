@@ -12,7 +12,12 @@ A equipe Albatroz Aerodesign constitui um projeto de extensão universitária vi
 
 O sistema motopropulsor constitui um subsistema crítico no projeto de aeronaves de competição, uma vez que seu desempenho determina diretamente a capacidade de carga útil da aeronave, fator decisivo nas competições da SAE \cite{SilvaGomes2022}. Neste contexto, os motores BLDC (\textit{Brushless Direct Current}) são empregados quase que universalmente. Sua adoção é impulsionada não apenas por vantagens técnicas intrínsecas — como alta eficiência e elevada densidade de potência \cite{Krishnan2017} — mas também por um requisito regulamentar: desde 2022, o regulamento da SAE BRASIL Aerodesign restringe o uso a motores elétricos sem escovas, consolidando-os como a solução padrão para a categoria \cite{SAEBrasil2024}. 
 
+
+Para escolher desse conjunto, a equipe realiza ensaios de desempenho numa bancada. A escolha depende de cinco parâmetros: a tração estática, a rotação, o torque, a autonomia
+da bateria, isto é, o tempo de operação que ela sustenta, e o momento na partida, que é o esforço gerado no pescoço da aeronave, a estrutura que sustenta o motor, quando ele arranca. Desses cinco, três já são medidos na bancada: a tração estática, a autonomia e o momento na partida. Faltam a rotação e o torque. A rotação até pode ser medida, mas exige um sensor externo, como um tacômetro. Já o torque dinâmico na ponta do eixo do motor é uma incógnita, pois não há instrumentação para medi-lo.
+
 Historicamente, a equipe Albatroz realizava medições de forma fragmentada, carecendo de um sistema integrado para aquisição sincronizada e abrangente de dados, o que limitava a profundidade e confiabilidade das análises de desempenho propulsivo, como pode ser visualizado na \autoref{fig:CMP_concepcao}.
+
 
 Para diagnosticar e caracterizar esses motores, é comum recorrer a técnicas de estimação de estado, que permitem inferir variáveis internas não medidas diretamente. Em motores BLDC, o uso de técnicas como o método \textit{sensorless} é particularmente vantajoso, pois alia confiabilidade à redução de custos com sensores mecânicos adicionais \cite{Krishnan2017}.
 

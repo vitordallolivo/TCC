@@ -102,7 +102,7 @@ que traduzem \textit{bytes} e arquivos YAML em valores com significado físico
 \textbf{Serviço} orquestra o ciclo de vida das conexões e a execução dos
 \textit{scripts} de estimação em segundo plano; e a de \textbf{Apresentação}
 contém a janela principal, o terminal embutido e os diálogos de calibração.
-Com essa divisão, quem gerencia uma conexão não precisa saber se está falando
+Com essa divisão, quem gerencia uma conexão não precisa saber se está comunicando
 com uma placa por UDP ou por Telnet; a implementação concreta de cada
 protocolo cuida disso isoladamente, e um pacote recebido dispara eventos
 (\textit{callbacks}) que atualizam os \textit{buffers} visuais e os registros
@@ -170,7 +170,7 @@ na tela principal.
 \end{figure}
 
 Além da barra de menus, a aplicação embute um \textbf{\textit{TinyTerminal}},
-um terminal de texto que fala com as placas pela mesma rede que o
+um terminal de texto que se comunica com as placas pela mesma rede que o
 restante da interface usa, servindo tanto para ações rápidas de diagnóstico
 quanto para inspecionar, em hexadecimal, o pacote exato de cada comando antes
 de enviá-lo. Ao digitar um comando, a \autoref{fig:tinyterminal_fluxo}
